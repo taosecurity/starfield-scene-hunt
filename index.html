@@ -40,14 +40,17 @@
 
 body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
 a { color: var(--accent); }
-.wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+.wrap { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
 nav.rail { background: var(--side); color: var(--side-text); padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
 .rail-inner { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; }
 .rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
 .rail a { display: block; padding: 6px 10px; border-radius: 4px; color: var(--side-text); text-decoration: none; font-size: 14px; line-height: 1.3; }
-.rail a:hover, .rail a:focus-visible { background: var(--side-hover); color: #fff; outline: none; }
+.rail a:hover, .rail a:focus-visible { background: var(--side-hover); color: #fff; }
 .rail a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.rail a.active:hover { background: rgba(255,255,255,.18); }
 .rail a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+/* after .active, so focus always shows on the lit link too; light blue, since the menu is dark in both themes */
+.rail a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
 
 main { padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 /* Header: same as the Starfield Version History site (eyebrow, 26px title, lede, bylines, stat tiles). */
@@ -124,9 +127,10 @@ figure { margin: 0; }
 .key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); align-items: center; }
 .sw { display: inline-flex; align-items: center; gap: 6px; }
 .sw i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); display: inline-block; }
-footer { color: var(--muted); font-size: 12px; text-align: center; border-top: 1px solid var(--line); padding-top: 14px; }
+footer { color: var(--muted); font-size: 12px; text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+footer p { margin: 0; }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .wrap { grid-template-columns: minmax(0, 1fr); }
   nav.rail { padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px; }
   .rail-inner { position: static; max-height: none; }
@@ -141,7 +145,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; border-top: 1
 
 
 <div class="wrap">
-  <nav class="rail" aria-label="Sections">
+  <nav class="rail" aria-label="Sections" data-spy>
     <div class="rail-inner">
       <ul>
 <li><a href="#top">Top</a></li>
@@ -161,7 +165,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; border-top: 1
   <main>
     <div class="col">
       <header class="intro" id="top">
-        <p class="eyebrow">Starfield 1.16.244 &middot; Free Lanes update and one mod &middot; one search, eleven steps &middot; searched 2026-11-13, updated 2026-11-14 &middot; page built 2026-11-21 21:57 UTC</p>
+        <p class="eyebrow">Starfield 1.16.244 &middot; Free Lanes update and one mod &middot; one search, eleven steps &middot; searched 2026-11-13, updated 2026-11-14 &middot; page built 2026-11-29 16:54 UTC</p>
         <h1>Where does this grave scene come from?</h1>
         <p class="lede">A player saw a small site with an NPC near a grave with flowers and wanted to know its origin. The player suspected Free Lanes might have added it. This page records how Claude searched the game files for it on 2026-11-13, then checked the Encounters mod at Richard's request on 2026-11-14, and the player then confirmed the match through Richard.</p>
         <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -169,7 +173,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; border-top: 1
         <div class="stats"><div class="stat" style="--h:160"><b>2</b><span>grave sites that Free Lanes adds (POI048 and POI049)</span></div><div class="stat" style="--h:350"><b>0</b><span>people, kneel markers or flowers placed at those Free Lanes graves</span></div><div class="stat" style="--h:215"><b>1</b><span>mod pack-in, GversGrave, with a grave, flowers and a kneeling NPC</span></div><div class="stat" style="--h:35"><b>Solved</b><span>the player confirmed on 2026-11-14 that the scene comes from that mod</span></div></div>
       </header>
 
-<section class="s cat" id="news" style="--h:25"><h3>What's new</h3><ul><li><strong>2026-11-14.</strong> The case is closed: the player confirmed that the scene comes from the GRiNDTerraverse ProcGen Encounters mod, and the page now shows how it was found.</li><li><strong>2026-11-14.</strong> The cellwalk.py script can write a troubleshooting log with --verbose, and the Run it yourself section explains how to use it.</li><li><strong>2026-11-14.</strong> This page went live on GitHub Pages.</li></ul></section>
+<section class="s cat" id="news" style="--h:25"><h3>What's new</h3><ul><li><strong>2026-11-29.</strong> The menu is a little wider so long links fit on one line, and the footer now links to this page's source.</li><li><strong>2026-11-14.</strong> The case is closed: the player confirmed that the scene comes from the GRiNDTerraverse ProcGen Encounters mod, and the page now shows how it was found.</li><li><strong>2026-11-14.</strong> The cellwalk.py script can write a troubleshooting log with --verbose, and the Run it yourself section explains how to use it.</li><li><strong>2026-11-14.</strong> This page went live on GitHub Pages.</li></ul></section>
 <section class="s cat" id="summary" style="--h:215"><h3>Executive summary</h3><ul><li><b>Solved 2026-11-14: the scene comes from a mod, not Free Lanes. The player confirmed it.</b> <a href="https://www.nexusmods.com/starfield/mods/14148" target="_blank" rel="noopener">GRiNDTerraverse ProcGen Encounters</a> (Nexus 14148, version 3.5) has a pack-in named <code>GversGrave</code>. It places one NPC kneeling and praying beside an upright stone slab, with a flowering plant between them. It also adds mourning and crying markers for the NPC to move between. Its parts stand in the same order as in the photo. The game drops it at random spots on planets.</li><li>Free Lanes adds exactly two grave sites: <code>PIPCMManMade_SFFLPOI048</code> (three graves) and <code>PIPCMManMade_SFFLPOI049</code> (seven graves). These are the only places Free Lanes puts a headstone.</li><li>Both are small procedural sites, so the game drops them at random spots when you land. You can't reach them with a <code>coc</code> command.</li><li>Neither site has people, a kneel marker or flowers in its files, so the kneeling person had to come from somewhere else.</li><li>We ruled out the base game's mourning content: the ID-card delivery mourners, the "Final Thoughts" audio slate, the hunted homesteaders, and the Waggoner Farm cemetery.</li><li>The method works for any scene: search for words, find the objects, list every place that uses them, then look at what sits next to each one.</li></ul><figure class="diagram"><figcaption id="d-method">How we searched: each step narrowed the list of places the scene could come from.</figcaption><div class="scroll flowsvg"><svg viewBox="0 0 1152 246" role="img" aria-labelledby="d-method" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="ah-d-method" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
 <rect x="10" y="10" width="250" height="90" rx="8" class="b b-you"/>
@@ -285,7 +289,8 @@ grep -a -o -i -E &quot;[A-Za-z0-9_]*(grave|memorial|mourn)[A-Za-z0-9_]*&quot; &q
 # 7. Everything in that cell (inside the file, the mod&#x27;s own IDs start with 01)
 python cellwalk.py &quot;$DATA\GRiNDTerraverseProcGenEncounters.esm&quot; &quot;&quot; grave.json --cells 01000B95
 # 8. Names for the base objects in grave.json
-&quot;$SFS&quot; Names &quot;2B2122 0361AF 095B3A 3E9217 230702 2074AE&quot; --in Starfield.esm</code></pre><details><summary>cellwalk.py (MIT license)</summary><pre><code>&quot;&quot;&quot;cellwalk.py - find which cell holds a placed object in a Starfield plugin, and list what else is in that cell.
+&quot;$SFS&quot; Names &quot;2B2122 0361AF 095B3A 3E9217 230702 2074AE&quot; --in Starfield.esm</code></pre><details><summary>cellwalk.py (MIT license)</summary><pre><code># Retired (2026-11-27): use the pinned PMT release instead, `sf-mod-check cell --ref &lt;FormID&gt; or cell &lt;cell&gt; (0.27.0)` (tools\pmt\pins.json). Kept for its recorded results only.
+&quot;&quot;&quot;cellwalk.py - find which cell holds a placed object in a Starfield plugin, and list what else is in that cell.
 
 Read-only. It reads one .esm file, unpacks compressed records, and never writes to the game folder.
 
@@ -436,29 +441,110 @@ if __name__ == &quot;__main__&quot;:
     main()
 </code></pre></details><p><b>Here is why grep works on a plugin.</b> An <code>.esm</code> is a binary file, but each record stores its EditorID (such as <code>GversGrave</code>) as plain text. <code>-a</code> makes grep read the binary file as text instead of only saying "binary file matches". <code>-o</code> prints just the matching name rather than the binary data around it. <code>sort | uniq -c</code> counts each name. The limit: names inside compressed records are scrambled, and grep can't see them. About 97,000 records in Starfield.esm are compressed. The mod's <code>GversGrave</code> record isn't, so step 5 finds it. Steps 6 to 8 use readers that unpack every record.</p></section>
 
-      <footer><p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>. I am the developer, and Claude is the programmer.</p><p>GRiNDTerraverse ProcGen Encounters is by ItsmePaulieB. SFSearch is by Krawphish37. xEdit is by ElminsterAU and the xEdit team. The page names records and shows no game code. The page layout and cellwalk.py are MIT licensed: <a href="https://github.com/taosecurity/starfield-scene-hunt" target="_blank" rel="noopener">github.com/taosecurity/starfield-scene-hunt</a>.</p><p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p></footer>
+      <footer><p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p><p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. I am the developer, and Claude is the programmer. GRiNDTerraverse ProcGen Encounters is by ItsmePaulieB. SFSearch is by Krawphish37. xEdit is by ElminsterAU and the xEdit team. The page names records and shows no game code.</p><p>The source is at <a href="https://github.com/taosecurity/starfield-scene-hunt" target="_blank" rel="noopener">github.com/taosecurity/starfield-scene-hunt</a>. The page layout and cellwalk.py are MIT licensed.</p></footer>
     </div>
   </main>
 </div>
 <script>
-// Highlight the menu link for the part of the page in view.
+/* SiteStyle house kit: spy.js (2026-11-29)
+   Lights the menu link of the section in view. This is the Development Hub's script (StarfieldEssentialsHub\build.py,
+   SPY, hub 0e274e3, after five code-review rounds) made generic. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
 (function () {
-  var links = [].slice.call(document.querySelectorAll('.rail a[href^="#"]'));
-  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
-  var current = null, queued = false;
-  function update() {
-    queued = false;
-    var id = targets[0].id, bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    for (var i = 0; i < targets.length; i++) { if (targets[i].getBoundingClientRect().top <= 100) id = targets[i].id; }
-    if (bottom) id = targets[targets.length - 1].id;
-    if (id === current) return;
-    current = id;
-    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
   }
-  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
-  update();
 })();
 </script>
 
