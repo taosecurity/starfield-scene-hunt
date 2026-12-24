@@ -56,12 +56,14 @@ Add `--verbose` to write `cellwalk.log` next to `out.json`. The log lists what w
 - The page shows only EditorIDs, FormIDs, the player's screenshot and descriptions of what the records do. It holds no game code or game files.
 - The search uses [SFSearch](https://github.com/Krawphish37/SFSearch) by Krawphish37 and a text dump made with [xEdit](https://github.com/TES5Edit/TES5Edit). Every tool on the page only reads the game files.
 
-Found a mistake? Open an issue: https://github.com/taosecurity/starfield-scene-hunt/issues
+## Found a mistake?
 
-## Credits and License
+Open an issue: https://github.com/taosecurity/starfield-scene-hunt/issues
+
+## Credits and license
 
 Richard Bejtlich of [Richard Presents Starfield Essentials](https://www.youtube.com/@RichardBejtlich) made this page. I am the developer, and Claude is the programmer. More Starfield tools and references are on the [Richard Presents Development Hub](https://taosecurity.github.io/).
 
 This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.
 
-The page is `index.html`, with its styles and scripts in `assets/` and no external dependencies. Its code (layout and `cellwalk.py`) is MIT licensed; see [LICENSE](LICENSE).
+The page is `index.html`, with its styles and scripts in `assets/` and no external dependencies. Its code (layout and `cellwalk.py`) is MIT licensed; see [LICENSE](LICENSE). Starfield and its names, text and data belong to their owners.
