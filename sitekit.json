@@ -22,14 +22,15 @@
   "assets/menu-toggle.e253f69054.js",
   "assets/sh.6f6b5e0357.css",
   "assets/spy.fff2a227d4.js",
-  "index.html"
+  "index.html",
+  "preview.png"
  ],
- "fingerprint": "sha256:6cc25a6fc9d76e03d14097f3df5380aa27d35ca9b963ebd2979c2a68599b3282",
+ "fingerprint": "sha256:e19a5bc3ea757a2815249b70c380ffd2b0b6696f9d2cf9e87d38c23c4089208f",
  "kit": "1",
  "pages": {
   "index.html": {
    "date": "2026-12-24",
-   "hash": "4fc56c56db936e21c2060f4f6f4d843c9149700e2f8427c8f7c56c2155ce85ce"
+   "hash": "b5e5a32972b14415cdbc2be2ed623e77caae8743fb9558c52e32b34b1bd466ed"
   }
  },
  "schema": 1
