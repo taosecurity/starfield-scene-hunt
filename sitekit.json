@@ -10,7 +10,7 @@
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
  "facts": {
   "counts": [
-   "11 steps"
+   "11-step search"
   ],
   "game": "1.16.244"
  },
@@ -24,12 +24,12 @@
   "assets/spy.4c040438c5.js",
   "index.html"
  ],
- "fingerprint": "sha256:a35cb518e4ed2ff710bbf419230fc93e13eac00b99a2a30568bdd43aede2aa40",
+ "fingerprint": "sha256:c4f8544e2d0a4ae8828b8af8878e4b85673c5ef3bdb028470ae9c9db9f014cf0",
  "kit": "1",
  "pages": {
   "index.html": {
    "date": "2026-12-24",
-   "hash": "42355b6af33b1b4b599cb7c4599906e03ad033e63784754ad738a5f00f194f29"
+   "hash": "64aef17ba7418b4b5c0135a8e026fcef42d263424a0b58a28e1e221c00eb767e"
   }
  },
  "schema": 1
