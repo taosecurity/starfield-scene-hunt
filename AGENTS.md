@@ -26,6 +26,6 @@ Instructions for AI assistants working with this repository.
 9. **Limits:**
    - It never writes to the game folder, never changes a plugin and never uploads anything. The page fetches nothing.
    - It reads one plugin at a time. It can't tell which mod wins in a load order or what the game places at runtime.
-   - Base objects from a master (FormIDs starting `00` in an add-on) are named only if that plugin names them; look them up in the master with SFSearch.
+   - Base objects from a master (FormIDs starting `00` in an add-on) are named only if that plugin names them; look them up in the master with [sf-mod-check](https://github.com/taosecurity/sf-mod-check), for example `sf-mod-check find 01295A:Starfield.esm --plugin <path to Starfield.esm>` for FormID `0001295A`.
    - Don't use it on save files or `.ba2` archives.
 10. **Corrections:** open an issue at https://github.com/taosecurity/starfield-scene-hunt/issues.
